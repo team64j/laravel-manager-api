@@ -46,7 +46,7 @@ class WorkspaceController extends Controller
                     continue;
                 }
 
-                $value = json_decode($value);
+                $value = json_decode($value, true);
             }
 
             $data[$tab][$key] = $value;
@@ -58,6 +58,12 @@ class WorkspaceController extends Controller
 
         if (empty($data['topmenu']['data'])) {
             $data['topmenu']['data'] = (new BootstrapController())->getMenu(true);
+        }
+
+        foreach ($data['tree']['data'] as &$item) {
+            if (is_array($item['class'])) {
+                $item['class'] = implode('@', $item['class']);
+            }
         }
 
         return JsonResource::make($data)
@@ -103,12 +109,15 @@ class WorkspaceController extends Controller
                 fn($value, $key) => str_replace('.', '_', $key)
             );
 
-        if ($request->has('topmenu')) {
-            $collect['workspace_topmenu_data'] = json_encode($request->get('topmenu')['data']);
+        if ($request->filled('topmenu')) {
+            $collect['workspace_topmenu_data'] = $request->collect('topmenu.data')->toJson();
         }
 
-        if ($request->has('tree')) {
-            $collect['workspace_tree_data'] = json_encode($request->get('tree')['data']);
+        if ($request->filled('tree')) {
+            $collect['workspace_tree_data'] = $request
+                ->collect('tree.data')
+                ->filter(fn($i) => !empty($i['class']))
+                ->toJson();
         }
 
         foreach ($collect as $key => $value) {

@@ -63,10 +63,10 @@ class BootstrapController extends Controller
         $sidebar = $this->getSidebar();
 
         return JsonResource::make([
-            'routes' => $this->getRoutes(),
-            'assets' => $this->getAssets(),
-            'config' => [
-                'siteName'       => config('global.site_name'),
+            'routes'  => $this->getRoutes(),
+            'assets'  => $this->getAssets(),
+            'config'  => [
+                'siteName'   => config('global.site_name'),
                 'dateFormat' => config('global.datetime_format'),
             ],
             'lexicon' => [
@@ -529,15 +529,15 @@ class BootstrapController extends Controller
                                     'url'         => api_url('categories.list'),
                                     'permissions' => ['category_manager'],
                                 ],
-//                                [
-//                                    'key'         => 'filemanager',
-//                                    'name'        => '[%settings_misc%]',
-//                                    'icon'        => 'far fa-folder-open',
-//                                    'to'          => [
-//                                        'path' => api_url('filemanager.index'),
-//                                    ],
-//                                    'permissions' => ['file_manager'],
-//                                ],
+                                //                                [
+                                //                                    'key'         => 'filemanager',
+                                //                                    'name'        => '[%settings_misc%]',
+                                //                                    'icon'        => 'far fa-folder-open',
+                                //                                    'to'          => [
+                                //                                        'path' => api_url('filemanager.index'),
+                                //                                    ],
+                                //                                    'permissions' => ['file_manager'],
+                                //                                ],
                             ],
                         ],
                         [
@@ -951,34 +951,34 @@ class BootstrapController extends Controller
             ''                                                        => '',
             '{"name":"Dashboard"}'                                    => __('global.home'),
             '{"name":"Elements"}'                                     => __('global.elements'),
-            '{"name":"Elements","params":{"element":"templates"}}'    => __('global.elements') . ' - ' .
-                __('global.templates'),
-            '{"name":"Elements","params":{"element":"tvs"}}'          => __('global.elements') . ' - ' .
-                __('global.tmplvars'),
-            '{"name":"Elements","params":{"element":"chunks"}}'       => __('global.elements') . ' - ' .
-                __('global.htmlsnippets'),
-            '{"name":"Elements","params":{"element":"snippets"}}'     => __('global.elements') . ' - ' .
-                __('global.snippets'),
-            '{"name":"Elements","params":{"element":"plugins"}}'      => __('global.elements') . ' - ' .
-                __('global.plugins'),
-            '{"name":"Elements","params":{"element":"modules"}}'      => __('global.elements') . ' - ' .
-                __('global.modules'),
-            '{"name":"Elements","params":{"element":"categories"}}'   => __('global.elements') . ' - ' .
-                __('global.category_management'),
+            '{"name":"Elements","params":{"element":"templates"}}'    => __('global.elements') . ' - '
+                . __('global.templates'),
+            '{"name":"Elements","params":{"element":"tvs"}}'          => __('global.elements') . ' - '
+                . __('global.tmplvars'),
+            '{"name":"Elements","params":{"element":"chunks"}}'       => __('global.elements') . ' - '
+                . __('global.htmlsnippets'),
+            '{"name":"Elements","params":{"element":"snippets"}}'     => __('global.elements') . ' - '
+                . __('global.snippets'),
+            '{"name":"Elements","params":{"element":"plugins"}}'      => __('global.elements') . ' - '
+                . __('global.plugins'),
+            '{"name":"Elements","params":{"element":"modules"}}'      => __('global.elements') . ' - '
+                . __('global.modules'),
+            '{"name":"Elements","params":{"element":"categories"}}'   => __('global.elements') . ' - '
+                . __('global.category_management'),
             '{"name":"ModuleExec"}'                                   => __('global.role_run_module'),
             '{"name":"User"}'                                         => __('global.users'),
-            '{"name":"Roles","params":{"element":"users"}}'           => __('global.role_role_management') . ' - ' .
-                __('global.role_role_management'),
-            '{"name":"Roles","params":{"element":"categories"}}'      => __('global.role_role_management') . ' - ' .
-                __('global.category_management'),
-            '{"name":"Roles","params":{"element":"permissions"}}'     => __('global.role_role_management') . ' - ' .
-                __('global.manage_permission'),
-            '{"name":"Permissions","params":{"element":"groups"}}'    => __('global.manage_permission') . ' - ' .
-                __('global.access_permissions_user_groups'),
-            '{"name":"Permissions","params":{"element":"relations"}}' => __('global.manage_permission') . ' - ' .
-                __('global.access_permissions_resource_groups'),
-            '{"name":"Permissions","params":{"element":"resources"}}' => __('global.manage_permission') . ' - ' .
-                __('global.access_permissions_links'),
+            '{"name":"Roles","params":{"element":"users"}}'           => __('global.role_role_management') . ' - '
+                . __('global.role_role_management'),
+            '{"name":"Roles","params":{"element":"categories"}}'      => __('global.role_role_management') . ' - '
+                . __('global.category_management'),
+            '{"name":"Roles","params":{"element":"permissions"}}'     => __('global.role_role_management') . ' - '
+                . __('global.manage_permission'),
+            '{"name":"Permissions","params":{"element":"groups"}}'    => __('global.manage_permission') . ' - '
+                . __('global.access_permissions_user_groups'),
+            '{"name":"Permissions","params":{"element":"relations"}}' => __('global.manage_permission') . ' - '
+                . __('global.access_permissions_resource_groups'),
+            '{"name":"Permissions","params":{"element":"resources"}}' => __('global.manage_permission') . ' - '
+                . __('global.access_permissions_links'),
             '{"name":"Configuration"}'                                => __('global.settings_title'),
             '{"name":"Workspace"}'                                    => __('global.settings_ui'),
             '{"name":"Schedules"}'                                    => __('global.site_schedule'),
@@ -1020,55 +1020,55 @@ class BootstrapController extends Controller
             $data = [
                 [
                     'lang'    => 'manage_documents',
-                    'class'   => ResourceLayout::class . '@tree',
+                    'class'   => [ResourceLayout::class, 'tree'],
                     'enabled' => true,
                     'custom'  => false,
                 ],
                 [
                     'lang'    => 'templates',
-                    'class'   => TemplateLayout::class . '@tree',
+                    'class'   => [TemplateLayout::class, 'tree'],
                     'enabled' => true,
                     'custom'  => false,
                 ],
                 [
                     'lang'    => 'tmplvars',
-                    'class'   => TvLayout::class . '@tree',
+                    'class'   => [TvLayout::class, 'tree'],
                     'enabled' => true,
                     'custom'  => false,
                 ],
                 [
                     'lang'    => 'htmlsnippets',
-                    'class'   => ChunkLayout::class . '@tree',
+                    'class'   => [ChunkLayout::class, 'tree'],
                     'enabled' => true,
                     'custom'  => false,
                 ],
                 [
                     'lang'    => 'snippets',
-                    'class'   => SnippetLayout::class . '@tree',
+                    'class'   => [SnippetLayout::class, 'tree'],
                     'enabled' => true,
                     'custom'  => false,
                 ],
                 [
                     'lang'    => 'plugins',
-                    'class'   => PluginLayout::class . '@tree',
+                    'class'   => [PluginLayout::class, 'tree'],
                     'enabled' => true,
                     'custom'  => false,
                 ],
                 [
                     'lang'    => 'modules',
-                    'class'   => ModuleLayout::class . '@tree',
+                    'class'   => [ModuleLayout::class, 'tree'],
                     'enabled' => true,
                     'custom'  => false,
                 ],
                 [
                     'lang'    => 'category_management',
-                    'class'   => CategoryLayout::class . '@tree',
+                    'class'   => [CategoryLayout::class, 'tree'],
                     'enabled' => true,
                     'custom'  => false,
                 ],
                 [
                     'lang'    => 'files_files',
-                    'class'   => FilemanagerLayout::class . '@tree',
+                    'class'   => [FilemanagerLayout::class, 'tree'],
                     'enabled' => true,
                     'custom'  => false,
                 ],
@@ -1080,17 +1080,14 @@ class BootstrapController extends Controller
         }
 
         foreach ($data as $v) {
-            $class = explode('@', (string) $v['class']);
+            [$class, $method] =
+                is_array($v['class']) ? $v['class'] : array_pad(explode('@', (string) $v['class']), 2, null);
 
-            if (!$v['enabled'] || !$v['class'] || count($class) < 2
-                || (class_exists($class[0]) && !method_exists(...$class))
-            ) {
+            if (!$v['enabled'] || !$class || !$method || (class_exists($class) && !method_exists($class, $method))) {
                 continue;
             }
 
-            $tab = app()->call($v['class']);
-
-            if ($tab) {
+            if ($tab = app($class)->$method()) {
                 $tabs->addTab(
                     $tab['id'],
                     $tab['name'] ?? null,
