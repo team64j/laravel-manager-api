@@ -19,8 +19,8 @@ class TvRequest extends FormRequest
         return match ($this->route()->getActionMethod()) {
             'update', 'store' => [
                 'attributes.name'           => 'required|string',
-                'attributes.description'    => 'string',
-                'attributes.caption'        => 'string',
+                'attributes.description'    => 'string|nullable',
+                'attributes.caption'        => 'string|nullable',
                 'attributes.editor_type'    => 'int',
                 'attributes.category'       => 'required|int',
                 'attributes.type'           => 'required|string',
