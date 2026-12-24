@@ -23,11 +23,11 @@ class ApiServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        if (request()->is(config('manager-api.uri') . '/*')) {
-            header('Access-Control-Allow-Origin: *');
-            header('Access-Control-Allow-Headers: Accept, Authorization, X-Requested-With, Content-type');
-            header('Access-Control-Allow-Methods: GET, PUT, POST, PATCH, DELETE');
-        }
+//        if (request()->is(config('manager-api.uri') . '/*')) {
+//            header('Access-Control-Allow-Origin: *');
+//            header('Access-Control-Allow-Headers: Accept, Authorization, X-Requested-With, Content-type');
+//            header('Access-Control-Allow-Methods: GET, PUT, POST, PATCH, DELETE');
+//        }
 
         $this->bootMixin();
         $this->registerConfig();

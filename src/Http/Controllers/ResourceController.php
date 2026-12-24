@@ -400,7 +400,7 @@ class ResourceController extends Controller
                 $result = $result->map(function (SiteContent $item) use ($request, $settings) {
                     $data = [
                         'id'         => $item->id,
-                        'title'      => $item->{$settings['keyTitle']} ?? $item->pagetitle,
+                        'title'      => $item->{$settings['keyTitle'] ?? null} ?? $item->pagetitle,
                         'attributes' => $item,
                     ];
 
