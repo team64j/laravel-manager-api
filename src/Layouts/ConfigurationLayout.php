@@ -728,7 +728,7 @@ class ConfigurationLayout extends Layout
                         'name'      => __('global.udperms_allowroot_title'),
                         'name.help' => __('global.udperms_allowroot_message'),
                         'key'       => 'udperms_allowroot',
-                        'value'     => Select::make('use_udperms')->addYesNo(),
+                        'value'     => Select::make('udperms_allowroot')->addYesNo(),
                     ],
                     [
                         'name'      => __('global.allow_eval_title'),
