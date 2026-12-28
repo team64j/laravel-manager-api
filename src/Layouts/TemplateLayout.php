@@ -14,6 +14,7 @@ use Team64j\LaravelManagerComponents\GlobalTab;
 use Team64j\LaravelManagerComponents\Grid;
 use Team64j\LaravelManagerComponents\Input;
 use Team64j\LaravelManagerComponents\Panel;
+use Team64j\LaravelManagerComponents\Section;
 use Team64j\LaravelManagerComponents\Select;
 use Team64j\LaravelManagerComponents\Tab;
 use Team64j\LaravelManagerComponents\Tabs;
@@ -95,147 +96,158 @@ class TemplateLayout extends Layout
                 ->addTab(
                     'default',
                     __('global.settings_general'),
-                    slot: [
-                        Grid::make()
-                            ->setGap('1.25rem')
-                            ->addArea([
-                                Input::make('data.attributes.templatename')
-                                    ->setLabel(__('global.template_name'))
-                                    ->isRequired()
-                                    ->setRequired(
-                                        config('global.default_template') == $model->getKey() ?
-                                            __('global.defaulttemplate_title') : ''
-                                    )
-                                    ->setAttribute('style', ['margin-bottom' => '1rem']),
+                    slot: Section::make()
+                        ->setSlot([
+                            Grid::make()
+                                ->setGap('1.25rem')
+                                ->addArea([
+                                    Input::make('data.attributes.templatename')
+                                        ->setLabel(__('global.template_name'))
+                                        ->isRequired()
+                                        ->setRequired(
+                                            config('global.default_template') == $model->getKey() ? __(
+                                                'global.defaulttemplate_title'
+                                            ) : ''
+                                        )
+                                        ->setAttribute('style', ['margin-bottom' => '1rem']),
 
-                                Input::make('data.attributes.templatealias')
-                                    ->setLabel(__('global.alias'))
-                                    ->setAttribute('style', ['margin-bottom' => '1rem']),
+                                    Input::make('data.attributes.templatealias')
+                                        ->setLabel(__('global.alias'))
+                                        ->setAttribute('style', ['margin-bottom' => '1rem']),
 
-                                Textarea::make('data.attributes.description')
-                                    ->setLabel(__('global.template_desc')),
-                            ], ['sm' => '1', 'xl' => '1 / 1 / 1 / 3'])
-                            ->addArea([
-                                Select::make('data.attributes.category')
-                                    ->setLabel(__('global.existing_category'))
-                                    ->setUrl(api_url('categories.select'))
-                                    ->addOption(
-                                        $category->getKey(),
-                                        $category->category
-                                    )
-                                    ->setNew()
-                                    ->setAttribute('style', ['margin-bottom' => '1rem']),
+                                    Textarea::make('data.attributes.description')
+                                        ->setLabel(__('global.template_desc')),
+                                ], ['sm' => '1', 'xl' => '1 / 1 / 1 / 3'])
+                                ->addArea([
+                                    Select::make('data.attributes.category')
+                                        ->setLabel(__('global.existing_category'))
+                                        ->setUrl(api_url('categories.select'))
+                                        ->addOption(
+                                            $category->getKey(),
+                                            $category->category
+                                        )
+                                        ->setNew()
+                                        ->setAttribute('style', ['margin-bottom' => '1rem']),
 
-                                Checkbox::make('data.attributes.selectable')
-                                    ->setLabel(__('global.template_selectable'))
-                                    ->setCheckedValue(1, 0)
-                                    ->setAttribute('style', ['margin-bottom' => '1rem']),
+                                    Checkbox::make('data.attributes.selectable')
+                                        ->setLabel(__('global.template_selectable'))
+                                        ->setCheckedValue(1, 0)
+                                        ->setAttribute('style', ['margin-bottom' => '1rem']),
 
-                                Checkbox::make('data.attributes.locked')
-                                    ->setLabel(__('global.lock_template_msg'))
-                                    ->setCheckedValue(1, 0)
-                                    ->setAttribute('style', ['margin-bottom' => '1rem']),
-                            ], ['sm' => '2', 'xl' => '1 / 3 / 1 / 3'])
-                            ->addArea([
-                                ($isBladeFile
-                                    ? '<p class="text-green">' .
-                                    __('global.template_assigned_blade_file') .
-                                    ': ' .
-                                    $relativeBladeFile . '</p>'
-                                    :
-                                    Checkbox::make('data.createbladefile')
-                                        ->setLabel(__('global.template_create_blade_file'))
-                                        ->setCheckedValue(1, 0)),
+                                    Checkbox::make('data.attributes.locked')
+                                        ->setLabel(__('global.lock_template_msg'))
+                                        ->setCheckedValue(1, 0)
+                                        ->setAttribute('style', ['margin-bottom' => '1rem']),
+                                ], ['sm' => '2', 'xl' => '1 / 3 / 1 / 3'])
+                                ->addArea([
+                                    ($isBladeFile
+                                        ? '<p class="text-green">'
+                                        . __('global.template_assigned_blade_file')
+                                        . ': '
+                                        . $relativeBladeFile . '</p>'
+                                        : Checkbox::make('data.createbladefile')
+                                            ->setLabel(__('global.template_create_blade_file'))
+                                            ->setCheckedValue(1, 0)),
 
-                                CodeEditor::make('data.attributes.content')
-                                    ->setLabel(__('global.template_code'))
-                                    ->setLanguage('html')
-                                    ->setRows(20),
-                            ], ['sm' => '3', 'xl' => '2 / 1 / 2 / 4']),
-                    ]
+                                    CodeEditor::make('data.attributes.content')
+                                        ->setLabel(__('global.template_code'))
+                                        ->setLanguage('html')
+                                        ->setRows(20),
+                                ], ['sm' => '3', 'xl' => '2 / 1 / 2 / 4']),
+                        ]),
+
                 )
                 ->addTab(
                     'tvs',
                     __('global.template_assignedtv_tab'),
-                    slot: Panel::make('data')
-                        ->setId('tvs')
-                        ->setUrl(api_url('templates.tvs', ['id' => (int) $model->getKey(), 'attach' => true]))
-                        ->addColumn(
-                            'attach',
-                            __('global.role_udperms'),
-                            ['width' => '4rem', 'textAlign' => 'center'],
-                            true,
-                            selectable: true,
-                            component: Checkbox::make('tvs')->setKeyValue('id')
-                        )
-                        ->addColumn(
-                            'id',
-                            'ID',
-                            ['width' => '4rem', 'textAlign' => 'right'],
-                            true
-                        )
-                        ->addColumn(
-                            'name',
-                            __('global.tmplvars_name'),
-                            ['fontWeight' => '500'],
-                            true,
-                            filter: true
-                        )
-                        ->addColumn(
-                            'caption',
-                            __('global.tmplvars_caption'),
-                            ['width' => '50%'],
-                        )
-                        ->addColumn(
-                            'rank',
-                            __('global.tmplvars_rank'),
-                            ['width' => '12rem', 'textAlign' => 'center']
-                        )
+                    slot: Section::make()
+                        ->setSlot([
+                            Panel::make('data')
+                                ->setId('tvs')
+                                ->setUrl(api_url('templates.tvs', ['id' => (int) $model->getKey(), 'attach' => true]))
+                                ->addColumn(
+                                    'attach',
+                                    __('global.role_udperms'),
+                                    ['width' => '4rem', 'textAlign' => 'center'],
+                                    true,
+                                    selectable: true,
+                                    component: Checkbox::make('tvs')->setKeyValue('id')
+                                )
+                                ->addColumn(
+                                    'id',
+                                    'ID',
+                                    ['width' => '4rem', 'textAlign' => 'right'],
+                                    true
+                                )
+                                ->addColumn(
+                                    'name',
+                                    __('global.tmplvars_name'),
+                                    ['fontWeight' => '500'],
+                                    true,
+                                    filter: true
+                                )
+                                ->addColumn(
+                                    'caption',
+                                    __('global.tmplvars_caption'),
+                                    ['width' => '50%'],
+                                )
+                                ->addColumn(
+                                    'rank',
+                                    __('global.tmplvars_rank'),
+                                    ['width' => '12rem', 'textAlign' => 'center']
+                                ),
+                        ])
                 )
                 ->addTab(
                     'available',
                     __('global.template_notassigned_tv'),
-                    slot: Panel::make('data')
-                        ->setId('available')
-                        ->setUrl(api_url('templates.tvs', ['id' => (int) $model->getKey(), 'attach' => false]))
-                        ->addColumn(
-                            'attach',
-                            __('global.role_udperms'),
-                            ['width' => '4rem', 'textAlign' => 'center'],
-                            true,
-                            selectable: true,
-                            component: Checkbox::make('tvs')->setKeyValue('id')
-                        )
-                        ->addColumn(
-                            'id',
-                            'ID',
-                            ['width' => '4rem', 'textAlign' => 'right'],
-                            true
-                        )
-                        ->addColumn(
-                            'name',
-                            __('global.tmplvars_name'),
-                            ['fontWeight' => '500'],
-                            true,
-                            filter: true
-                        )
-                        ->addColumn(
-                            'caption',
-                            __('global.tmplvars_caption'),
-                            ['width' => '50%'],
-                        )
-                        ->addColumn(
-                            'rank',
-                            __('global.tmplvars_rank'),
-                            ['width' => '12rem', 'textAlign' => 'center']
-                        )
+                    slot: Section::make()
+                        ->setSlot([
+                            Panel::make('data')
+                                ->setId('available')
+                                ->setUrl(api_url('templates.tvs', ['id' => (int) $model->getKey(), 'attach' => false]))
+                                ->addColumn(
+                                    'attach',
+                                    __('global.role_udperms'),
+                                    ['width' => '4rem', 'textAlign' => 'center'],
+                                    true,
+                                    selectable: true,
+                                    component: Checkbox::make('tvs')->setKeyValue('id')
+                                )
+                                ->addColumn(
+                                    'id',
+                                    'ID',
+                                    ['width' => '4rem', 'textAlign' => 'right'],
+                                    true
+                                )
+                                ->addColumn(
+                                    'name',
+                                    __('global.tmplvars_name'),
+                                    ['fontWeight' => '500'],
+                                    true,
+                                    filter: true
+                                )
+                                ->addColumn(
+                                    'caption',
+                                    __('global.tmplvars_caption'),
+                                    ['width' => '50%'],
+                                )
+                                ->addColumn(
+                                    'rank',
+                                    __('global.tmplvars_rank'),
+                                    ['width' => '12rem', 'textAlign' => 'center']
+                                ),
+                        ])
                 )
                 ->addTab(
                     'settings',
                     __('global.settings_properties'),
-                    slot: CodeEditor::make('data.attributes.properties')
-                        ->setLanguage('json')
-                        ->isFullSize()
+                    slot: Section::make()
+                        ->setSlot([
+                            CodeEditor::make('data.attributes.properties')
+                                ->setLanguage('json')
+                                ->isFullSize(),
+                        ])
                 ),
 
             Crumbs::make()->setData($breadcrumbs),
@@ -324,51 +336,54 @@ class TemplateLayout extends Layout
                 )
                 ->addSlot(
                     'templates',
-                    Panel::make('data')
-                        ->setId('templates')
-                        ->setRoute(api_url('templates.show', ['template' => ':id']))
-                        ->setHistory(true)
-                        ->addColumn(
-                            ['#', 'locked'],
-                            null,
-                            ['width' => '3rem'],
-                            false,
-                            [
-                                'id'     => [
-                                    config(
-                                        'global.default_template'
-                                    ) => '<i class="fa fa-home fa-fw text-blue-500" data-tooltip="' .
-                                        __('global.defaulttemplate_title') . '"></i>',
-                                ],
-                                'locked' => [
-                                    '<i class="fa fa-newspaper fa-fw"></i>',
-                                    '<i class="fa fa-newspaper fa-fw" data-tooltip="' . __('global.locked') .
-                                    '"><i class="fa fa-lock"></i></i>',
-                                ],
-                            ]
-                        )
-                        ->addColumn(
-                            'id',
-                            __('global.id'),
-                            ['width' => '5rem', 'textAlign' => 'right', 'fontWeight' => 'bold'],
-                            true
-                        )
-                        ->addColumn(
-                            'templatename',
-                            __('global.template_name'),
-                            ['width' => '20rem', 'fontWeight' => 500],
-                            true,
-                            filter: true
-                        )
-                        ->addColumn(
-                            'file',
-                            __('global.files_management'),
-                            ['width' => '5rem', 'textAlign' => 'center']
-                        )
-                        ->addColumn(
-                            'description',
-                            __('global.template_desc')
-                        )
+                    Section::make()
+                        ->setSlot([
+                            Panel::make('data')
+                                ->setId('templates')
+                                ->setRoute(api_url('templates.show', ['template' => ':id']))
+                                ->setHistory(true)
+                                ->addColumn(
+                                    ['#', 'locked'],
+                                    null,
+                                    ['width' => '3rem'],
+                                    false,
+                                    [
+                                        'id'     => [
+                                            config(
+                                                'global.default_template'
+                                            ) => '<i class="fa fa-home fa-fw text-blue-500" data-tooltip="'
+                                                . __('global.defaulttemplate_title') . '"></i>',
+                                        ],
+                                        'locked' => [
+                                            '<i class="fa fa-newspaper fa-fw"></i>',
+                                            '<i class="fa fa-newspaper fa-fw" data-tooltip="' . __('global.locked')
+                                            . '"><i class="fa fa-lock"></i></i>',
+                                        ],
+                                    ]
+                                )
+                                ->addColumn(
+                                    'id',
+                                    __('global.id'),
+                                    ['width' => '5rem', 'textAlign' => 'right', 'fontWeight' => 'bold'],
+                                    true
+                                )
+                                ->addColumn(
+                                    'templatename',
+                                    __('global.template_name'),
+                                    ['width' => '20rem', 'fontWeight' => 500],
+                                    true,
+                                    filter: true
+                                )
+                                ->addColumn(
+                                    'file',
+                                    __('global.files_management'),
+                                    ['width' => '5rem', 'textAlign' => 'center']
+                                )
+                                ->addColumn(
+                                    'description',
+                                    __('global.template_desc')
+                                ),
+                        ])
                 ),
         ];
     }

@@ -10,6 +10,7 @@ use Team64j\LaravelManagerComponents\GlobalTab;
 use Team64j\LaravelManagerComponents\Input;
 use Team64j\LaravelManagerComponents\Number;
 use Team64j\LaravelManagerComponents\Panel;
+use Team64j\LaravelManagerComponents\Section;
 use Team64j\LaravelManagerComponents\Tab;
 use Team64j\LaravelManagerComponents\Tabs;
 use Team64j\LaravelManagerComponents\Title;
@@ -78,15 +79,16 @@ class CategoryLayout extends Layout
                 ->addTab(
                     'general',
                     icon: $this->icon(),
-                    slot: [
-                        Input::make('data.category')
-                            ->setLabel(__('global.cm_category_name'))
-                            ->isRequired()
-                            ->setAttribute('style', ['margin-bottom' => '1rem']),
+                    slot: Section::make()
+                        ->setSlot([
+                            Input::make('data.category')
+                                ->setLabel(__('global.cm_category_name'))
+                                ->isRequired()
+                                ->setAttribute('style', ['margin-bottom' => '1rem']),
 
-                        Number::make('data.rank')
-                            ->setLabel(__('global.cm_category_position')),
-                    ]
+                            Number::make('data.rank')
+                                ->setLabel(__('global.cm_category_position')),
+                        ])
                 ),
         ];
     }
@@ -173,42 +175,45 @@ class CategoryLayout extends Layout
                 )
                 ->addSlot(
                     'categories',
-                    Panel::make('data')
-                        ->setId('categories')
-                        ->setRoute(api_url('categories.show', [':id']))
-                        ->setHistory(true)
-                        ->addColumn(
-                            '#',
-                            null,
-                            ['width' => '3rem'],
-                            false,
-                            [],
-                            [
-                                [
-                                    'icon'      => 'fa fa-object-group fa-fw pointer-events-none',
-                                    'noOpacity' => true,
-                                ],
-                            ]
-                        )
-                        ->addColumn(
-                            'id',
-                            __('global.id'),
-                            ['width' => '5rem', 'textAlign' => 'right', 'fontWeight' => 'bold'],
-                            true
-                        )
-                        ->addColumn(
-                            'category',
-                            __('global.cm_category_name'),
-                            ['fontWeight' => 500],
-                            true,
-                            filter: true
-                        )
-                        ->addColumn(
-                            'rank',
-                            __('global.cm_category_position'),
-                            ['width' => '15rem', 'textAlign' => 'center'],
-                            true
-                        )
+                    Section::make()
+                        ->setSlot([
+                            Panel::make('data')
+                                ->setId('categories')
+                                ->setRoute(api_url('categories.show', [':id']))
+                                ->setHistory(true)
+                                ->addColumn(
+                                    '#',
+                                    null,
+                                    ['width' => '3rem'],
+                                    false,
+                                    [],
+                                    [
+                                        [
+                                            'icon'      => 'fa fa-object-group fa-fw pointer-events-none',
+                                            'noOpacity' => true,
+                                        ],
+                                    ]
+                                )
+                                ->addColumn(
+                                    'id',
+                                    __('global.id'),
+                                    ['width' => '5rem', 'textAlign' => 'right', 'fontWeight' => 'bold'],
+                                    true
+                                )
+                                ->addColumn(
+                                    'category',
+                                    __('global.cm_category_name'),
+                                    ['fontWeight' => 500],
+                                    true,
+                                    filter: true
+                                )
+                                ->addColumn(
+                                    'rank',
+                                    __('global.cm_category_position'),
+                                    ['width' => '15rem', 'textAlign' => 'center'],
+                                    true
+                                ),
+                        ])
                 ),
         ];
     }
