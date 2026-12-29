@@ -451,31 +451,34 @@ class TvLayout extends Layout
                 ->setTitle($this->titleSort())
                 ->setIcon($this->iconSort()),
 
-            Panel::make('data')
-                ->setId('plugins')
-                ->isDraggable('rank')
-                ->addColumn(
-                    '#',
-                    '#',
-                    ['width' => '5rem', 'textAlign' => 'center'],
-                    false,
-                    [],
-                    [],
-                    false,
-                    'fa fa-bars fa-fw'
-                )
-                ->addColumn(
-                    'id',
-                    __('global.id'),
-                    ['width' => '5rem', 'textAlign' => 'right', 'fontWeight' => 'bold']
-                )
-                ->addColumn('name', __('global.plugin_name'), ['fontWeight' => 500])
-                ->addColumn('caption', __('global.tmplvars_caption'))
-                ->addColumn(
-                    'rank',
-                    __('global.tmplvars_rank'),
-                    ['width' => '15rem', 'textAlign' => 'center']
-                ),
+            Section::make()
+                ->setSlot([
+                    Panel::make('data')
+                        ->setId('plugins')
+                        ->isDraggable('rank')
+                        ->addColumn(
+                            '#',
+                            '#',
+                            ['width' => '5rem', 'textAlign' => 'center'],
+                            false,
+                            [],
+                            [],
+                            false,
+                            'fa fa-bars fa-fw'
+                        )
+                        ->addColumn(
+                            'id',
+                            __('global.id'),
+                            ['width' => '5rem', 'textAlign' => 'right', 'fontWeight' => 'bold']
+                        )
+                        ->addColumn('name', __('global.plugin_name'), ['fontWeight' => 500])
+                        ->addColumn('caption', __('global.tmplvars_caption'))
+                        ->addColumn(
+                            'rank',
+                            __('global.tmplvars_rank'),
+                            ['width' => '15rem', 'textAlign' => 'center']
+                        ),
+                ]),
         ];
     }
 

@@ -332,30 +332,33 @@ class PluginLayout extends Layout
                 ->setTitle($this->titleSort())
                 ->setIcon($this->iconSort()),
 
-            Panel::make('data')
-                ->setId('plugins')
-                ->isDraggable('priority')
-                ->addColumn(
-                    '#',
-                    '#',
-                    ['width' => '5rem', 'textAlign' => 'center'],
-                    icon: 'fa fa-bars fa-fw'
-                )
-                ->addColumn(
-                    'id',
-                    __('global.id'),
-                    ['width' => '5rem', 'textAlign' => 'right', 'fontWeight' => 'bold']
-                )
-                ->addColumn(
-                    'name',
-                    __('global.plugin_name'),
-                    ['fontWeight' => 500]
-                )
-                ->addColumn(
-                    'priority',
-                    __('global.tmplvars_rank'),
-                    ['width' => '15rem', 'textAlign' => 'center']
-                ),
+            Section::make()
+                ->setSlot([
+                    Panel::make('data')
+                        ->setId('plugins')
+                        ->isDraggable('priority')
+                        ->addColumn(
+                            '#',
+                            '#',
+                            ['width' => '5rem', 'textAlign' => 'center'],
+                            icon: 'fa fa-bars fa-fw'
+                        )
+                        ->addColumn(
+                            'id',
+                            __('global.id'),
+                            ['width' => '5rem', 'textAlign' => 'right', 'fontWeight' => 'bold']
+                        )
+                        ->addColumn(
+                            'name',
+                            __('global.plugin_name'),
+                            ['fontWeight' => 500]
+                        )
+                        ->addColumn(
+                            'priority',
+                            __('global.tmplvars_rank'),
+                            ['width' => '15rem', 'textAlign' => 'center']
+                        ),
+                ]),
         ];
     }
 
