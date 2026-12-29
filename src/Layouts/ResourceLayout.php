@@ -219,275 +219,284 @@ class ResourceLayout extends Layout
                 ->addTab(
                     'general',
                     __('global.settings_general'),
-                    slot: [
-                        Grid::make()
-                            ->setGap('1.25em')
-                            ->addArea([
-                                Input::make('data.attributes.pagetitle')
-                                    ->setLabel(__('global.resource_title'))
-                                    ->setHelp('<b>[*pagetitle*]</b><br>' . __('global.resource_title_help'))
-                                    ->isRequired()
-                                    ->setAttribute('style', ['margin-bottom' => '1rem']),
+                    slot: Section::make()
+                        ->setSlot([
+                            Grid::make()
+                                ->setGap('1.25em')
+                                ->addArea([
+                                    Input::make('data.attributes.pagetitle')
+                                        ->setLabel(__('global.resource_title'))
+                                        ->setHelp('<b>[*pagetitle*]</b><br>' . __('global.resource_title_help'))
+                                        ->isRequired()
+                                        ->setAttribute('style', ['margin-bottom' => '1rem']),
 
-                                Input::make('data.attributes.longtitle')
-                                    ->setLabel(__('global.long_title'))
-                                    ->setHelp('<b>[*longtitle*]</b><br>' . __('global.resource_long_title_help'))
-                                    ->setAttribute('style', ['margin-bottom' => '1rem']),
+                                    Input::make('data.attributes.longtitle')
+                                        ->setLabel(__('global.long_title'))
+                                        ->setHelp('<b>[*longtitle*]</b><br>' . __('global.resource_long_title_help'))
+                                        ->setAttribute('style', ['margin-bottom' => '1rem']),
 
-                                Textarea::make('data.attributes.description')
-                                    ->setLabel(__('global.resource_description'))
-                                    ->setHelp('<b>[*description*]</b><br>' . __('global.resource_description_help'))
-                                    ->setRows(3)
-                                    ->setAttribute('style', ['margin-bottom' => '1rem']),
+                                    Textarea::make('data.attributes.description')
+                                        ->setLabel(__('global.resource_description'))
+                                        ->setHelp('<b>[*description*]</b><br>' . __('global.resource_description_help'))
+                                        ->setRows(3)
+                                        ->setAttribute('style', ['margin-bottom' => '1rem']),
 
-                                CodeEditor::make('data.attributes.introtext')
-                                    ->setLabel(__('global.resource_summary'))
-                                    ->setHelp('<b>[*introtext*]</b><br>' . __('global.resource_summary_help'))
-                                    ->setRows(5)
-                                    ->setLanguage('html'),
-                            ], ['sm' => '1', 'xl' => '1 / 1 / 1 / 4'])
-                            ->addArea([
-                                /*Select::make('parent')
-                                    ->setLabel(__('global.import_parent_resource'))
-                                    ->setHelp('<b>[*parent*]</b><br>' . __('global.resource_parent_help'))
-                                    ->setUrl('/resource/select')
-                                    ->setData([
-                                        [
-                                            'key' => $model->parent,
-                                            'value' => $model->parent ? $model->parent . ' - ' .
-                                                $model->parents->pagetitle : '0 - root',
-                                            'selected' => true,
-                                        ],
-                                    ])
-                                    ->setEmitInput('inputChangeQuery'),*/
+                                    CodeEditor::make('data.attributes.introtext')
+                                        ->setLabel(__('global.resource_summary'))
+                                        ->setHelp('<b>[*introtext*]</b><br>' . __('global.resource_summary_help'))
+                                        ->setRows(5)
+                                        ->setLanguage('html'),
+                                ], ['sm' => '1', 'xl' => '1 / 1 / 1 / 4'])
+                                ->addArea([
+                                    /*Select::make('parent')
+                                        ->setLabel(__('global.import_parent_resource'))
+                                        ->setHelp('<b>[*parent*]</b><br>' . __('global.resource_parent_help'))
+                                        ->setUrl('/resource/select')
+                                        ->setData([
+                                            [
+                                                'key' => $model->parent,
+                                                'value' => $model->parent ? $model->parent . ' - ' .
+                                                    $model->parents->pagetitle : '0 - root',
+                                                'selected' => true,
+                                            ],
+                                        ])
+                                        ->setEmitInput('inputChangeQuery'),*/
 
-                                Input::make('data.attributes.alias')
-                                    ->setLabel(__('global.resource_alias'))
-                                    ->setHelp('<b>[*alias*]</b><br>' . __('global.resource_alias_help'))
-                                    ->isRequired()
-                                    ->setAttribute('style', ['margin-bottom' => '1rem']),
+                                    Input::make('data.attributes.alias')
+                                        ->setLabel(__('global.resource_alias'))
+                                        ->setHelp('<b>[*alias*]</b><br>' . __('global.resource_alias_help'))
+                                        ->isRequired()
+                                        ->setAttribute('style', ['margin-bottom' => '1rem']),
 
-                                Input::make('data.attributes.parent')
-                                    ->setLabel(__('global.import_parent_resource'))
-                                    ->setHelp('<b>[*parent*]</b><br>' . __('global.resource_parent_help'))
-                                    ->setInputClass('cursor-pointer')
-                                    ->setValue(
-                                        $model->parent ? $model->parent . ' - ' . $model->parents->pagetitle
-                                            : '0 - root'
+                                    Input::make('data.attributes.parent')
+                                        ->setLabel(__('global.import_parent_resource'))
+                                        ->setHelp('<b>[*parent*]</b><br>' . __('global.resource_parent_help'))
+                                        ->setInputClass('cursor-pointer')
+                                        ->setValue(
+                                            $model->parent ? $model->parent . ' - ' . $model->parents->pagetitle
+                                                : '0 - root'
+                                        )
+                                        ->setEmitClick('inputTreeSelect')
+                                        ->isRequired()
+                                        ->isReadonly()
+                                        ->setAttribute('style', ['margin-bottom' => '1rem']),
+
+                                    Checkbox::make('data.attributes.hidemenu')
+                                        ->setLabel(__('global.resource_opt_show_menu'))
+                                        ->setHelp('<b>[*hidemenu*]</b><br>' . __('global.resource_opt_show_menu_help'))
+                                        ->setCheckedValue(0, 1)
+                                        ->setAttribute('style', ['margin-bottom' => '1rem']),
+
+                                    Input::make('data.attributes.menutitle')
+                                        ->setLabel(__('global.resource_opt_menu_title'))
+                                        ->setHelp(
+                                            '<b>[*menutitle*]</b><br>' . __('global.resource_opt_menu_title_help')
+                                        )
+                                        ->setAttribute('style', ['margin-bottom' => '1rem']),
+
+                                    Number::make('data.attributes.menuindex')
+                                        ->setLabel(__('global.resource_opt_menu_index'))
+                                        ->setHelp(
+                                            '<b>[*menuindex*]</b><br>' . __('global.resource_opt_menu_index_help')
+                                        )
+                                        ->setAttribute('style', ['margin-bottom' => '1rem']),
+
+                                    Input::make('data.attributes.link_attributes')
+                                        ->setLabel(__('global.link_attributes'))
+                                        ->setHelp('<b>[*link_attributes*]</b><br>' . __('global.link_attributes_help'))
+                                        ->setAttribute('style', ['margin-bottom' => '1rem']),
+
+                                    Checkbox::make('data.attributes.published')
+                                        ->setLabel(__('global.resource_opt_published'))
+                                        ->setHelp('<b>[*published*]</b><br>' . __('global.resource_opt_published_help'))
+                                        ->setCheckedValue(1, 0)
+                                        ->setAttribute('style', ['margin-bottom' => '0.5rem']),
+                                ], ['sm' => '3', 'xl' => '1 / 4 / 1 / 4'])
+                                ->addArea([
+                                    $filedContent,
+                                ], ['sm' => '2', 'xl' => '2 / 1 / 2 / 5'])
+                                ->when(
+                                    $groupTv === 0,
+                                    fn(Grid $grid) => $grid->addArea(
+                                        Arr::flatten($tabTvs['slots']),
+                                        ['sm' => '4', 'xl' => '3 / 1 / 3 / 5']
                                     )
-                                    ->setEmitClick('inputTreeSelect')
-                                    ->isRequired()
-                                    ->isReadonly()
-                                    ->setAttribute('style', ['margin-bottom' => '1rem']),
-
-                                Checkbox::make('data.attributes.hidemenu')
-                                    ->setLabel(__('global.resource_opt_show_menu'))
-                                    ->setHelp('<b>[*hidemenu*]</b><br>' . __('global.resource_opt_show_menu_help'))
-                                    ->setCheckedValue(0, 1)
-                                    ->setAttribute('style', ['margin-bottom' => '1rem']),
-
-                                Input::make('data.attributes.menutitle')
-                                    ->setLabel(__('global.resource_opt_menu_title'))
-                                    ->setHelp(
-                                        '<b>[*menutitle*]</b><br>' . __('global.resource_opt_menu_title_help')
+                                )
+                                ->when(
+                                    $groupTv === 1,
+                                    fn(Grid $grid) => $grid->addArea(
+                                        array_map(
+                                            fn($slot) => Section::make()
+                                                ->setLabel($slot['name'])
+                                                ->setSlot($tabTvs['slots'][$slot['id']])
+                                                ->isExpanded(),
+                                            $tabTvs['attrs']['data']
+                                        ),
+                                        ['sm' => '4', 'xl' => '3 / 1 / 3 / 5']
                                     )
-                                    ->setAttribute('style', ['margin-bottom' => '1rem']),
-
-                                Number::make('data.attributes.menuindex')
-                                    ->setLabel(__('global.resource_opt_menu_index'))
-                                    ->setHelp(
-                                        '<b>[*menuindex*]</b><br>' . __('global.resource_opt_menu_index_help')
+                                )
+                                ->when(
+                                    $groupTv === 2,
+                                    fn(Grid $grid) => $grid->addArea(
+                                        $tabTvs,
+                                        ['sm' => '4', 'xl' => '3 / 1 / 3 / 5']
                                     )
-                                    ->setAttribute('style', ['margin-bottom' => '1rem']),
-
-                                Input::make('data.attributes.link_attributes')
-                                    ->setLabel(__('global.link_attributes'))
-                                    ->setHelp('<b>[*link_attributes*]</b><br>' . __('global.link_attributes_help'))
-                                    ->setAttribute('style', ['margin-bottom' => '1rem']),
-
-                                Checkbox::make('data.attributes.published')
-                                    ->setLabel(__('global.resource_opt_published'))
-                                    ->setHelp('<b>[*published*]</b><br>' . __('global.resource_opt_published_help'))
-                                    ->setCheckedValue(1, 0)
-                                    ->setAttribute('style', ['margin-bottom' => '0.5rem']),
-                            ], ['sm' => '3', 'xl' => '1 / 4 / 1 / 4'])
-                            ->addArea([
-                                $filedContent,
-                            ], ['sm' => '2', 'xl' => '2 / 1 / 2 / 5'])
-                            ->when(
-                                $groupTv === 0,
-                                fn(Grid $grid) => $grid->addArea(
-                                    Arr::flatten($tabTvs['slots']),
-                                    ['sm' => '4', 'xl' => '3 / 1 / 3 / 5']
-                                )
-                            )
-                            ->when(
-                                $groupTv === 1,
-                                fn(Grid $grid) => $grid->addArea(
-                                    array_map(
-                                        fn($slot) => Section::make()
-                                            ->setLabel($slot['name'])
-                                            ->setSlot($tabTvs['slots'][$slot['id']])
-                                            ->isExpanded(),
-                                        $tabTvs['attrs']['data']
-                                    ),
-                                    ['sm' => '4', 'xl' => '3 / 1 / 3 / 5']
-                                )
-                            )
-                            ->when(
-                                $groupTv === 2,
-                                fn(Grid $grid) => $grid->addArea(
-                                    $tabTvs,
-                                    ['sm' => '4', 'xl' => '3 / 1 / 3 / 5']
-                                )
-                            ),
-                    ]
+                                ),
+                        ])
                 )
                 ->addTab(
                     'settings',
                     __('global.settings_page_settings'),
-                    slot: [
-                        Grid::make()
-                            ->setGap('1.25rem')
-                            ->addArea([
-                                Select::make('data.attributes.template')
-                                    ->setLabel(__('global.page_data_template'))
-                                    ->setHelp('<b>[*template*]</b><br>' . __('global.page_data_template_help'))
-                                    ->setUrl(api_url('templates.select'))
-                                    ->setData([
-                                        [
-                                            'key'      => $model->template ?? 0,
-                                            'value'    => ($model->tpl->templatename ?? 'blank') . ' (' .
-                                                ($model->template ?? 0) . ')',
-                                            'selected' => true,
-                                        ],
-                                    ])
-                                    ->setEmitInput('inputChangeQuery', 'template')
-                                    ->setAttribute('style', ['margin-bottom' => '1rem']),
+                    slot: Section::make()
+                        ->setSlot([
+                            Grid::make()
+                                ->setGap('1.25rem')
+                                ->addArea([
+                                    Select::make('data.attributes.template')
+                                        ->setLabel(__('global.page_data_template'))
+                                        ->setHelp('<b>[*template*]</b><br>' . __('global.page_data_template_help'))
+                                        ->setUrl(api_url('templates.select'))
+                                        ->setData([
+                                            [
+                                                'key'      => $model->template ?? 0,
+                                                'value'    => ($model->tpl->templatename ?? 'blank') . ' ('
+                                                    . ($model->template ?? 0) . ')',
+                                                'selected' => true,
+                                            ],
+                                        ])
+                                        ->setEmitInput('inputChangeQuery', 'template')
+                                        ->setAttribute('style', ['margin-bottom' => '1rem']),
 
-                                Select::make('data.attributes.type')
-                                    ->setLabel(__('global.resource_type'))
-                                    ->setHelp('<b>[*type*]</b><br>' . __('global.resource_type_message'))
-                                    ->setData([
-                                        [
-                                            'key'   => 'document',
-                                            'value' => __('global.resource_type_webpage'),
-                                        ],
-                                        [
-                                            'key'   => 'reference',
-                                            'value' => __('global.resource_type_weblink'),
-                                        ],
-                                    ])
-                                    ->setEmitInput('inputChangeQuery', 'type')
-                                    ->setAttribute('style', ['margin-bottom' => '1rem']),
+                                    Select::make('data.attributes.type')
+                                        ->setLabel(__('global.resource_type'))
+                                        ->setHelp('<b>[*type*]</b><br>' . __('global.resource_type_message'))
+                                        ->setData([
+                                            [
+                                                'key'   => 'document',
+                                                'value' => __('global.resource_type_webpage'),
+                                            ],
+                                            [
+                                                'key'   => 'reference',
+                                                'value' => __('global.resource_type_weblink'),
+                                            ],
+                                        ])
+                                        ->setEmitInput('inputChangeQuery', 'type')
+                                        ->setAttribute('style', ['margin-bottom' => '1rem']),
 
-                                Select::make('data.attributes.contentType')
-                                    ->setLabel(__('global.page_data_contentType'))
-                                    ->setHelp('<b>[*contentType*]</b><br>' . __('global.page_data_contentType_help'))
-                                    ->setData(
-                                        array_map(fn($k) => [
-                                            'key'   => $k,
-                                            'value' => $k,
-                                        ], explode(',', config('global.custom_contenttype', 'text/html')))
-                                    )
-                                    ->setAttribute('style', ['margin-bottom' => '1rem']),
+                                    Select::make('data.attributes.contentType')
+                                        ->setLabel(__('global.page_data_contentType'))
+                                        ->setHelp(
+                                            '<b>[*contentType*]</b><br>' . __('global.page_data_contentType_help')
+                                        )
+                                        ->setData(
+                                            array_map(fn($k) => [
+                                                'key'   => $k,
+                                                'value' => $k,
+                                            ], explode(',', config('global.custom_contenttype', 'text/html')))
+                                        )
+                                        ->setAttribute('style', ['margin-bottom' => '1rem']),
 
-                                Select::make('data.attributes.content_dispo')
-                                    ->setLabel(__('global.resource_opt_contentdispo'))
-                                    ->setHelp(
-                                        '<b>[*content_dispo*]</b><br>' . __('global.resource_opt_contentdispo_help')
-                                    )
-                                    ->setData([
-                                        [
-                                            'key'   => 0,
-                                            'value' => __('global.inline'),
-                                        ],
-                                        [
-                                            'key'   => 1,
-                                            'value' => __('global.attachment'),
-                                        ],
-                                    ])
-                                    ->setAttribute('style', ['margin-bottom' => '1rem']),
+                                    Select::make('data.attributes.content_dispo')
+                                        ->setLabel(__('global.resource_opt_contentdispo'))
+                                        ->setHelp(
+                                            '<b>[*content_dispo*]</b><br>' . __('global.resource_opt_contentdispo_help')
+                                        )
+                                        ->setData([
+                                            [
+                                                'key'   => 0,
+                                                'value' => __('global.inline'),
+                                            ],
+                                            [
+                                                'key'   => 1,
+                                                'value' => __('global.attachment'),
+                                            ],
+                                        ])
+                                        ->setAttribute('style', ['margin-bottom' => '1rem']),
 
-                                DateTime::make('data.attributes.publishedon')
-                                    ->setLabel(__('global.page_data_published'))
-                                    ->isClear()
-                                    ->setAttribute('style', ['margin-bottom' => '1rem']),
+                                    DateTime::make('data.attributes.publishedon')
+                                        ->setLabel(__('global.page_data_published'))
+                                        ->isClear()
+                                        ->setAttribute('style', ['margin-bottom' => '1rem']),
 
-                                DateTime::make('data.attributes.pub_date')
-                                    ->setLabel(__('global.page_data_publishdate'))
-                                    ->setHelp('<b>[*pub_date*]</b><br>' . __('global.page_data_publishdate_help'))
-                                    ->isClear()
-                                    ->setAttribute('style', ['margin-bottom' => '1rem']),
+                                    DateTime::make('data.attributes.pub_date')
+                                        ->setLabel(__('global.page_data_publishdate'))
+                                        ->setHelp('<b>[*pub_date*]</b><br>' . __('global.page_data_publishdate_help'))
+                                        ->isClear()
+                                        ->setAttribute('style', ['margin-bottom' => '1rem']),
 
-                                DateTime::make('data.attributes.unpub_date')
-                                    ->setLabel(__('global.page_data_unpublishdate'))
-                                    ->setHelp('<b>[*unpub_date*]</b><br>' . __('global.page_data_unpublishdate_help'))
-                                    ->isClear(),
-                            ], ['sm' => '1', 'xl' => '1 / 1'])
-                            ->addArea([
-                                Checkbox::make('data.attributes.isfolder')
-                                    ->setLabel(__('global.resource_opt_folder'))
-                                    ->setHelp('<b>[*isfolder*]</b><br>' . __('global.resource_opt_folder_help'))
-                                    ->setCheckedValue(1, 0)
-                                    ->setAttribute('style', ['margin-bottom' => '0.5rem']),
+                                    DateTime::make('data.attributes.unpub_date')
+                                        ->setLabel(__('global.page_data_unpublishdate'))
+                                        ->setHelp(
+                                            '<b>[*unpub_date*]</b><br>' . __('global.page_data_unpublishdate_help')
+                                        )
+                                        ->isClear(),
+                                ], ['sm' => '1', 'xl' => '1 / 1'])
+                                ->addArea([
+                                    Checkbox::make('data.attributes.isfolder')
+                                        ->setLabel(__('global.resource_opt_folder'))
+                                        ->setHelp('<b>[*isfolder*]</b><br>' . __('global.resource_opt_folder_help'))
+                                        ->setCheckedValue(1, 0)
+                                        ->setAttribute('style', ['margin-bottom' => '0.5rem']),
 
-                                Checkbox::make('data.attributes.hide_from_tree')
-                                    ->setLabel(__('global.track_visitors_title'))
-                                    ->setHelp(
-                                        '<b>[*hide_from_tree*]</b><br>' .
-                                        __('global.resource_opt_trackvisit_help')
-                                    )
-                                    ->setCheckedValue(0, 1)
-                                    ->setAttribute('style', ['margin-bottom' => '0.5rem']),
+                                    Checkbox::make('data.attributes.hide_from_tree')
+                                        ->setLabel(__('global.track_visitors_title'))
+                                        ->setHelp(
+                                            '<b>[*hide_from_tree*]</b><br>'
+                                            . __('global.resource_opt_trackvisit_help')
+                                        )
+                                        ->setCheckedValue(0, 1)
+                                        ->setAttribute('style', ['margin-bottom' => '0.5rem']),
 
-                                Checkbox::make('data.attributes.alias_visible')
-                                    ->setLabel(__('global.resource_opt_alvisibled'))
-                                    ->setHelp(
-                                        '<b>[*alias_visible*]</b><br>' .
-                                        __('global.resource_opt_alvisibled_help')
-                                    )
-                                    ->setCheckedValue(1, 0)
-                                    ->setAttribute('style', ['margin-bottom' => '0.5rem']),
+                                    Checkbox::make('data.attributes.alias_visible')
+                                        ->setLabel(__('global.resource_opt_alvisibled'))
+                                        ->setHelp(
+                                            '<b>[*alias_visible*]</b><br>'
+                                            . __('global.resource_opt_alvisibled_help')
+                                        )
+                                        ->setCheckedValue(1, 0)
+                                        ->setAttribute('style', ['margin-bottom' => '0.5rem']),
 
-                                Checkbox::make('data.attributes.richtext')
-                                    ->setLabel(__('global.resource_opt_richtext'))
-                                    ->setHelp('<b>[*richtext*]</b><br>' . __('global.resource_opt_richtext_help'))
-                                    ->setCheckedValue(1, 0)
-                                    ->setAttribute('style', ['margin-bottom' => '0.5rem']),
+                                    Checkbox::make('data.attributes.richtext')
+                                        ->setLabel(__('global.resource_opt_richtext'))
+                                        ->setHelp('<b>[*richtext*]</b><br>' . __('global.resource_opt_richtext_help'))
+                                        ->setCheckedValue(1, 0)
+                                        ->setAttribute('style', ['margin-bottom' => '0.5rem']),
 
-                                Checkbox::make('data.attributes.searchable')
-                                    ->setLabel(__('global.page_data_searchable'))
-                                    ->setHelp('<b>[*searchable*]</b><br>' . __('global.page_data_searchable_help'))
-                                    ->setCheckedValue(1, 0)
-                                    ->setAttribute('style', ['margin-bottom' => '0.5rem']),
+                                    Checkbox::make('data.attributes.searchable')
+                                        ->setLabel(__('global.page_data_searchable'))
+                                        ->setHelp('<b>[*searchable*]</b><br>' . __('global.page_data_searchable_help'))
+                                        ->setCheckedValue(1, 0)
+                                        ->setAttribute('style', ['margin-bottom' => '0.5rem']),
 
-                                Checkbox::make('data.attributes.cacheable')
-                                    ->setLabel(__('global.page_data_cacheable'))
-                                    ->setHelp('<b>[*cacheable*]</b><br>' . __('global.page_data_cacheable_help'))
-                                    ->setCheckedValue(1, 0)
-                                    ->setAttribute('style', ['margin-bottom' => '0.5rem']),
+                                    Checkbox::make('data.attributes.cacheable')
+                                        ->setLabel(__('global.page_data_cacheable'))
+                                        ->setHelp('<b>[*cacheable*]</b><br>' . __('global.page_data_cacheable_help'))
+                                        ->setCheckedValue(1, 0)
+                                        ->setAttribute('style', ['margin-bottom' => '0.5rem']),
 
-                                Checkbox::make('data.attributes.empty_cache')
-                                    ->setLabel(__('global.resource_opt_emptycache'))
-                                    ->setHelp(__('global.resource_opt_emptycache_help'))
-                                    ->setCheckedValue(1, 0)
-                                    ->setValue(1),
-                            ], ['sm' => '2', 'xl' => '1 / 2']),
-                    ]
+                                    Checkbox::make('data.attributes.empty_cache')
+                                        ->setLabel(__('global.resource_opt_emptycache'))
+                                        ->setHelp(__('global.resource_opt_emptycache_help'))
+                                        ->setCheckedValue(1, 0)
+                                        ->setValue(1),
+                                ], ['sm' => '2', 'xl' => '1 / 2']),
+                        ])
                 )
                 ->when(
                     $groupTv === 3,
                     fn(Tabs $tabs) => $tabs->addTab(
                         'tvs',
                         __('global.settings_templvars'),
-                        slot: array_map(
-                            fn($slot) => Section::make()
-                                ->setLabel($slot['name'])
-                                ->setSlot($tabTvs['slots'][$slot['id']])
-                                ->isExpanded(),
-                            $tabTvs['attrs']['data']
-                        )
+                        slot: Section::make()
+                            ->setSlot([
+                                array_map(
+                                    fn($slot) => Section::make()
+                                        ->setLabel($slot['name'])
+                                        ->setSlot($tabTvs['slots'][$slot['id']])
+                                        ->isExpanded(),
+                                    $tabTvs['attrs']['data']
+                                ),
+                            ])
                     )
                 )
                 ->when(
@@ -495,7 +504,8 @@ class ResourceLayout extends Layout
                     fn(Tabs $tabs) => $tabs->addTab(
                         'tvs',
                         __('global.settings_templvars'),
-                        slot: $tabTvs
+                        slot: Section::make()
+                            ->setSlot([$tabTvs])
                     )
                 )
                 ->when(
@@ -505,7 +515,8 @@ class ResourceLayout extends Layout
                             fn($tab) => $tabs->addTab(
                                 $tab['id'],
                                 $tab['name'],
-                                slot: $tabTvs['slots'][$tab['id']],
+                                slot: Section::make()
+                                    ->setSlot([$tabTvs['slots'][$tab['id']]]),
                             ),
                             $tabTvs['attrs']['data']
                         );
@@ -574,8 +585,8 @@ class ResourceLayout extends Layout
                         ->setLabel($tv->caption)
                         ->setDescription($tv['description'])
                         ->setHelp(
-                            '<b>[*' . $tv->name . '*]</b> <sup>' . $tv->id . '</sup><br>' .
-                            $tv->description
+                            '<b>[*' . $tv->name . '*]</b> <sup>' . $tv->id . '</sup><br>'
+                            . $tv->description
                         )
                         ->setRows(5)
                         ->setAttribute('style', ['margin-bottom' => '1rem']),
@@ -592,8 +603,8 @@ class ResourceLayout extends Layout
                         ->setLabel($tv->caption)
                         ->setDescription($tv->description)
                         ->setHelp(
-                            '<b>[*' . $tv->name . '*]</b> <sup>' . $tv['id'] . '</sup><br>' .
-                            $tv->description
+                            '<b>[*' . $tv->name . '*]</b> <sup>' . $tv['id'] . '</sup><br>'
+                            . $tv->description
                         )
                         ->when(
                             in_array($tv->type, ['file', 'image']),
@@ -615,28 +626,29 @@ class ResourceLayout extends Layout
             ->addTab(
                 'permissions',
                 __('global.access_permissions'),
-                slot: [
-                    __('global.access_permissions_docs_message') . '<br/><br/>',
+                slot: Section::make()
+                    ->setSlot([
+                        __('global.access_permissions_docs_message') . '<br/><br/>',
 
-                    Checkbox::make('data.is_document_group')
-                        ->setLabel(__('global.all_doc_groups'))
-                        ->setCheckedValue(true, false)
-                        ->setRelation('data.document_groups', [], [], true)
-                        ->setAttribute('style', ['margin-bottom' => '1rem']),
+                        Checkbox::make('data.is_document_group')
+                            ->setLabel(__('global.all_doc_groups'))
+                            ->setCheckedValue(true, false)
+                            ->setRelation('data.document_groups', [], [], true)
+                            ->setAttribute('style', ['margin-bottom' => '1rem']),
 
-                    Checkbox::make('data.document_groups')
-                        ->setLabel(__('global.access_permissions_resource_groups'))
-                        ->setData(
-                            DocumentgroupName::all()
-                                ->map(fn(DocumentgroupName $group) => [
-                                    'key'   => $group->getKey(),
-                                    'value' => $group->name,
-                                ])
-                                ->toArray()
-                        )
-                        ->setRelation('data.is_document_group', false, true)
-                        ->setAttribute('style', ['margin-bottom' => '1rem']),
-                ]
+                        Checkbox::make('data.document_groups')
+                            ->setLabel(__('global.access_permissions_resource_groups'))
+                            ->setData(
+                                DocumentgroupName::all()
+                                    ->map(fn(DocumentgroupName $group) => [
+                                        'key'   => $group->getKey(),
+                                        'value' => $group->name,
+                                    ])
+                                    ->toArray()
+                            )
+                            ->setRelation('data.is_document_group', false, true)
+                            ->setAttribute('style', ['margin-bottom' => '1rem']),
+                    ])
             );
     }
 
@@ -670,15 +682,15 @@ class ResourceLayout extends Layout
                     ])
                     ->setTemplates([
                         'title' =>
-                            __('global.pagetitle') . ': {title}' . PHP_EOL .
-                            __('global.id') . ': {id}' . PHP_EOL .
-                            __('global.resource_opt_menu_title') . ': {attributes.menutitle}' . PHP_EOL .
-                            __('global.resource_opt_menu_index') . ': {attributes.menuindex}' . PHP_EOL .
-                            __('global.alias') . ': {attributes.alias}' . PHP_EOL .
-                            __('global.template') . ': {attributes.template}' . PHP_EOL .
-                            __('global.resource_opt_richtext') . ': {attributes.richtext}' . PHP_EOL .
-                            __('global.page_data_searchable') . ': {attributes.searchable}' . PHP_EOL .
-                            __('global.page_data_cacheable') . ': {attributes.cacheable}' . PHP_EOL,
+                            __('global.pagetitle') . ': {title}' . PHP_EOL
+                            . __('global.id') . ': {id}' . PHP_EOL
+                            . __('global.resource_opt_menu_title') . ': {attributes.menutitle}' . PHP_EOL
+                            . __('global.resource_opt_menu_index') . ': {attributes.menuindex}' . PHP_EOL
+                            . __('global.alias') . ': {attributes.alias}' . PHP_EOL
+                            . __('global.template') . ': {attributes.template}' . PHP_EOL
+                            . __('global.resource_opt_richtext') . ': {attributes.richtext}' . PHP_EOL
+                            . __('global.page_data_searchable') . ': {attributes.searchable}' . PHP_EOL
+                            . __('global.page_data_cacheable') . ': {attributes.cacheable}' . PHP_EOL,
                     ])
                     ->setContextMenu([
                         'class'   => 'text-base',

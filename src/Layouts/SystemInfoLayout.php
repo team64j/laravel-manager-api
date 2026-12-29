@@ -6,7 +6,7 @@ namespace Team64j\LaravelManagerApi\Layouts;
 
 use Team64j\LaravelManagerComponents\GlobalTab;
 use Team64j\LaravelManagerComponents\Panel;
-use Team64j\LaravelManagerComponents\Tabs;
+use Team64j\LaravelManagerComponents\Section;
 use Team64j\LaravelManagerComponents\Title;
 
 class SystemInfoLayout extends Layout
@@ -32,17 +32,13 @@ class SystemInfoLayout extends Layout
                 ->setTitle($this->title())
                 ->setIcon($this->icon()),
 
-            Tabs::make()
-                ->addTab(
-                    'general',
-                    __('global.settings_general'),
-                    slot: [
-                        Panel::make('data')
-                            ->setId('system-info')
-                            ->addColumn('name')
-                            ->addColumn('value'),
-                    ]
-                ),
+            Section::make()
+                ->setSlot([
+                    Panel::make('data')
+                        ->setId('system-info')
+                        ->addColumn('name')
+                        ->addColumn('value'),
+                ]),
         ];
     }
 }

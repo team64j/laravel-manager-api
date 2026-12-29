@@ -12,6 +12,7 @@ use Team64j\LaravelManagerComponents\GlobalTab;
 use Team64j\LaravelManagerComponents\Input;
 use Team64j\LaravelManagerComponents\Number;
 use Team64j\LaravelManagerComponents\Panel;
+use Team64j\LaravelManagerComponents\Section;
 use Team64j\LaravelManagerComponents\Select;
 use Team64j\LaravelManagerComponents\Tabs;
 use Team64j\LaravelManagerComponents\Textarea;
@@ -46,13 +47,48 @@ class ConfigurationLayout extends Layout
 
             Tabs::make()
                 ->setId('configuration')
-                ->addTab('tab1', __('global.settings_site'), slot: $this->tab1())
-                ->addTab('tab2', __('global.settings_furls'), slot: $this->tab2())
-                ->addTab('tab3', __('global.settings_ui'), slot: $this->tab3())
-                ->addTab('tab4', __('global.settings_security'), slot: $this->tab4())
-                ->addTab('tab5', __('global.settings_misc'), slot: $this->tab5())
-                ->addTab('tab6', __('global.settings_KC'), slot: $this->tab6())
-                ->addTab('tab7', __('global.settings_email_templates'), slot: $this->tab7()),
+                ->addTab(
+                    'tab1',
+                    __('global.settings_site'),
+                    slot: Section::make()
+                        ->setSlot([$this->tab1()])
+                )
+                ->addTab(
+                    'tab2',
+                    __('global.settings_furls'),
+                    slot: Section::make()
+                    ->setSlot([$this->tab2()])
+                )
+                ->addTab(
+                    'tab3',
+                    __('global.settings_ui'),
+                    slot: Section::make()
+                    ->setSlot([$this->tab3()])
+                )
+                ->addTab(
+                    'tab4',
+                    __('global.settings_security'),
+                    slot: Section::make()
+                    ->setSlot([$this->tab4()])
+                )
+                ->addTab(
+                    'tab5',
+                    __('global.settings_misc'),
+                    slot: Section::make()
+                    ->setSlot([$this->tab5()])
+                )
+                ->addTab(
+                    'tab6',
+                    __('global.settings_KC'),
+                    slot: Section::make()
+                    ->setSlot([$this->tab6()])
+                )
+                ->addTab(
+                    'tab7',
+                    __('global.settings_email_templates'),
+                    slot: Section::make()
+                    ->setSlot([$this->tab7()])
+                ),
         ];
     }
 
@@ -830,8 +866,8 @@ class ConfigurationLayout extends Layout
                     ],
                     [
                         'name'      => __('global.enable_bindings_title'),
-                        'name.help' => __('global.enable_bindings_message') . '<br><br>' .
-                            __('global.check_files_onlogin_message'),
+                        'name.help' => __('global.enable_bindings_message') . '<br><br>'
+                            . __('global.check_files_onlogin_message'),
                         'key'       => 'enable_bindings',
                         'value'     => Select::make('enable_bindings')->addYesNo(),
                     ],

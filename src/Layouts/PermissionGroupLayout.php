@@ -8,6 +8,7 @@ use Team64j\LaravelManagerComponents\Actions;
 use Team64j\LaravelManagerComponents\GlobalTab;
 use Team64j\LaravelManagerComponents\Input;
 use Team64j\LaravelManagerComponents\Panel;
+use Team64j\LaravelManagerComponents\Section;
 use Team64j\LaravelManagerComponents\Tabs;
 use Team64j\LaravelManagerComponents\Title;
 
@@ -45,15 +46,19 @@ class PermissionGroupLayout extends Layout
                 ->setIcon($this->icon()),
 
             Tabs::make()
-                ->addTab('general', slot: [
-                    Input::make('data.name')
-                        ->setLabel(__('global.cm_category_name'))
-                        ->setAttribute('style', ['margin-bottom' => '1rem']),
+                ->addTab(
+                    'general',
+                    slot: Section::make()
+                        ->setSlot([
+                            Input::make('data.name')
+                                ->setLabel(__('global.cm_category_name'))
+                                ->setAttribute('style', ['margin-bottom' => '1rem']),
 
-                    Input::make('data.lang_key')
-                        ->setLabel(__('global.lang_key_desc'))
-                        ->setAttribute('style', ['margin-bottom' => '1rem']),
-                ]),
+                            Input::make('data.lang_key')
+                                ->setLabel(__('global.lang_key_desc'))
+                                ->setAttribute('style', ['margin-bottom' => '1rem']),
+                        ])
+                ),
         ];
     }
 
@@ -95,15 +100,18 @@ class PermissionGroupLayout extends Layout
                     __('global.category_heading'),
                     'fa fa-object-group',
                     route: api_url('permissions-group.index'),
-                    slot: Panel::make('data')
-                        ->setId('categories')
-                        ->setRoute(api_url('permissions-group.show', [':id']))
-                        ->addColumn(
-                            'id',
-                            __('global.id'),
-                            ['width' => '5rem', 'textAlign' => 'right', 'fontWeight' => 'bold']
-                        )
-                        ->addColumn('name', __('global.category_heading'), ['fontWeight' => 500])
+                    slot: Section::make()
+                        ->setSlot([
+                            Panel::make('data')
+                                ->setId('categories')
+                                ->setRoute(api_url('permissions-group.show', [':id']))
+                                ->addColumn(
+                                    'id',
+                                    __('global.id'),
+                                    ['width' => '5rem', 'textAlign' => 'right', 'fontWeight' => 'bold']
+                                )
+                                ->addColumn('name', __('global.category_heading'), ['fontWeight' => 500]),
+                        ])
                 ),
         ];
     }
